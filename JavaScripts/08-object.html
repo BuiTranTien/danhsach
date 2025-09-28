@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Objects</title>
+  </head>
+  <body>
+    <script>
+      /*
+      const product ={
+        name: 'socks',
+        price: 1090
+      };
+      console.log(product);
+      console.log(product.name);
+      console.log(product.price);
+
+      product.name = 'cotton sock';
+      console.log(product.name);
+      */
+
+      const product2={
+        name: 'shirt',
+        'deli-time' : '2-days'
+      };
+
+      console.log(product2);
+      console.log(product2.name);
+
+      console.log(JSON.stringify(product2));
+
+      const jsonString = JSON.stringify(product2);
+      console.log(JSON.parse(jsonString));
+
+    </script>
+  </body>
+</html>

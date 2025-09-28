@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Football players game</title>
+
+    <style>
+      body{
+        background-color: black;
+        color: white;
+        font-family: Arial;
+        font-weight: bold;
+      }
+      .title{
+        font-size: 40px;
+        font-weight: bold;
+      }
+      .move-icon{
+        height: 55px;
+        
+      }
+      .move-button{
+        background-color: transparent;
+        border: none;
+        margin-right: 20px;
+        
+      }
+      .results{
+        font-size: 30px;
+        font-weight: bold;
+      }
+      .reset{
+        height: 40px;
+        border-radius: 30px;
+        font-size: 20px;
+        background-color: white;
+        border-width: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="title">Ronaldo Messi Neymar</p>
+    
+    <button class="move-button" onclick="
+    playGame('Ronaldo');
+    
+    
+    "><img src="Ronaldo.png" class="move-icon"></button>
+    <button class="move-button" onclick="
+    playGame('Messi');
+    
+    "><img src="Messi.png" class="move-icon"></button>
+    <button class="move-button" onclick="
+    playGame('Neymar');
+    
+    "><img src="Neymar.png" class="move-icon"></button>
+
+    <p class="result">Win:0 , Lose:0, Tie:0</p>
+    <p class="results"></p>
+    <p class="moves"></p>
+    
+    
+    <button class="reset" onclick="
+    score.wins =0;
+    score.lose =0;
+    score.tie=0;
+    updateScoreElement();
+    
+    ">Reset Score </button>
+
+
+
+    <script>
+      let score= JSON.parse(localStorage.getItem('score')) || {
+        wins :0,
+        lose :0,
+        tie :0
+      };
+      updateScoreElement();
+
+      
+
+      function playGame (playerMove) {
+        let result='';
+        const computerMove = pickComputerMove();
+
+        if(playerMove === 'Ronaldo'){
+          if(computerMove ==='Ronaldo'){
+            score.tie  = score.tie +1;
+            result ='Tie.'
+          }
+          else if(computerMove === 'Messi'){
+            score.lose = score.lose +1;
+            result ='You lose.'
+          }
+          else if(computerMove === 'Neymar'){
+            score.wins = score.wins +1;
+            result ='You win.'
+          }
+        }
+        if(playerMove === 'Messi'){
+          if(computerMove==='Messi'){
+            score.tie += 1;
+            result ='Tie.'
+          }
+          else if(computerMove==='Ronaldo'){
+            score.wins +=1;
+            result ='You win.'
+          }
+          else if(computerMove==='Neymar'){
+            score.lose +=1;
+            result ='You lose.'
+          }
+        }
+
+        if(playerMove === 'Neymar'){
+          if(computerMove==='Messi'){
+            score.wins += 1;
+            result ='You win.'
+          }
+          else if(computerMove==='Ronaldo'){
+            score.lose +=1;
+            result ='You lose.'
+          }
+          else if(computerMove==='Neymar'){
+            score.tie +=1;
+            result ='Tie.'
+          }
+
+        }
+        localStorage.setItem('score', JSON.stringify(score));
+        updateScoreElement();
+        document.querySelector('.results').innerHTML=`${result}`;
+
+        document.querySelector('.moves').innerHTML=`You <img src="${playerMove}.png" class="move-icon">  : <img src="${computerMove}.png" class="move-icon"> Computer`; 
+        
+        
+      }
+
+      function updateScoreElement(){
+        document.querySelector('.result').innerHTML = `Win:${score.wins} , Lose:${score.lose}, Tie:${score.tie}`;
+      }
+
+
+
+      function pickComputerMove(){
+        let computerMove = '';
+        let tmp = Math.random();
+
+        if(tmp >=0 && tmp < 1/3){
+          computerMove = 'Ronaldo';
+        }
+        else if( tmp >= 1/3 && tmp <2/3){
+          computerMove = 'Messi';
+        }
+        else if(tmp >= 2/3 && tmp <1){
+          computerMove = 'Neymar';
+        }
+
+        return computerMove;
+      }
+    </script>
+
+  </body>
+</html>
